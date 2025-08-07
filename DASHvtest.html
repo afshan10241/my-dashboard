@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-Guard Reliability Lab Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 2px solid #ffd700;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        
+        .tab {
+            padding: 14px 28px;
+            background: #2d2d2d;
+            border: 1px solid #444;
+            color: #ccc;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+        
+        .tab:hover {
+            background: #333;
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+        
+        .tab.active {
+            background: #ffd700;
+            color: #000;
+            border-color: #ffd700;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .card {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+        
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .metric-card {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #444;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+        
+        .metric-card:hover {
+            border-color: #ffd700;
+        }
+        
+        .metric-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #ffd700;
+        }
+        
+        .metric-label {
+            color: #ccc;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .metric-sublabel {
+            color: #888;
+            font-size: 0.75rem;
+            margin-top: 5px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #000;
+            border: 2px solid #333;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffd700;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        button {
+            background: #ffd700;
+            color: #000;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.2s ease;
+        }
+        
+        button:hover {
+            background: #e6c200;
+        }
+        
+        button:active {
+            background: #ccac00;
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background: #333;
+            color: #ffd700;
+        }
+        
+        .btn-secondary:hover {
+            background: #444;
+        }
+        
+        .btn-danger {
+            background: #d32f2f;
+            color: #fff;
+        }
+        
+        .btn-danger:hover {
+            background: #c62828;
+        }
+        
+        .btn-success {
+            background: #388e3c;
+            color: #fff;
+        }
+        
+        .btn-success:hover {
+            background: #2e7d32;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #000;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        
+        th {
+            background: #1a1a1a;
+            color: #ffd700;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        
+        tr:hover {
+            background: #0a0a0a;
+        }
+        
+        .status {
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status.completed {
+            background: #388e3c;
+            color: #fff;
+        }
+        
+        .status.in-progress {
+            background: #ffd700;
+            color: #000;
+        }
+        
+        .status.failed {
+            background: #d32f2f;
+            color: #fff;
+        }
+        
+        .status.pending {
+            background: #555;
+            color: #fff;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .time-input-group {
+            display: flex;
+            gap: 10px;
+            align-items: end;
+        }
+        
+        .time-input-group input {
+            width: 100px;
+        }
+        
+        .time-input-group span {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #1a1a1a;
+            border-radius: 4px;
+            border-left: 4px solid #ffd700;
+            border: 1px solid #333;
+        }
+        
+        .timeline-item.completed {
+            border-left-color: #388e3c;
+        }
+        
+        .timeline-item.in-progress {
+            border-left-color: #ffd700;
+        }
+        
+        .timeline-item.failed {
+            border-left-color: #d32f2f;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #000;
+            padding: 10px 15px;
+            border-radius: 4px;
+            border: 2px solid #333;
+            transition: border-color 0.2s ease;
+        }
+        
+        .checkbox-wrapper:hover {
+            border-color: #ffd700;
+        }
+        
+        .checkbox-wrapper input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            accent-color: #ffd700;
+        }
+        
+        .preview-section {
+            background: #000;
+            border: 2px solid #ffd700;
+            border-radius: 4px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .preview-section h4 {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .alert.info {
+            background: #1a1a1a;
+            border: 1px solid #ffd700;
+            color: #ffd700;
+        }
+        
+        .alert.success {
+            background: #1a1a1a;
+            border: 1px solid #388e3c;
+            color: #81c784;
+        }
+        
+        .alert.warning {
+            background: #1a1a1a;
+            border: 1px solid #ff9800;
+            color: #ffb74d;
+        }
+        
+        .alert.error {
+            background: #1a1a1a;
+            border: 1px solid #d32f2f;
+            color: #ef5350;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #000;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 10px;
+            border: 1px solid #333;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #ffd700;
+            transition: width 0.5s ease;
+        }
+        
+        .sample-config {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 20px;
+            margin: 10px 0;
+        }
+        
+        .test-sequence {
+            margin: 15px 0;
+        }
+        
+        .sequence-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 8px 0;
+            padding: 10px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 4px;
+        }
+        
+        .sequence-item input {
+            width: 60px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: #1a1a1a;
+            border: 2px solid #ffd700;
+            border-radius: 4px;
+            padding: 30px;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h3 {
+            color: #ffd700;
+            margin: 0;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: #ffd700;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            width: auto;
+        }
+        
+        .close-btn:hover {
+            color: #e6c200;
+        }
+        
+        .machine-selection {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .machine-chip {
+            background: #2d2d2d;
+            border: 1px solid #ffd700;
+            padding: 8px 15px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffd700;
+        }
+        
+        .machine-chip button {
+            background: none;
+            border: none;
+            color: #ffd700;
+            padding: 0 5px;
+            min-width: auto;
+            font-size: 1.2rem;
+        }
+        
+        .export-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #ffd700;
+            color: #000;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 100;
+            border: 2px solid #000;
+        }
+        
+        .export-btn:hover {
+            background: #e6c200;
+        }
+        
+        .overload-details {
+            background: #1a1a1a;
+            border: 1px solid #d32f2f;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .overload-details ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .overload-details li {
+            padding: 5px 0;
+            color: #ef5350;
+        }
+        
+        .category-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+            padding: 10px;
+            background: #0a0a0a;
+            border-radius: 4px;
+        }
+        
+        .category-stat {
+            text-align: center;
+            padding: 5px;
+        }
+        
+        .category-stat-label {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        .category-stat-value {
+            font-size: 1.1rem;
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        .manage-categories {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .manage-categories input {
+            flex: 1;
+        }
+        
+        .manage-categories button {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        
+        .machine-queue-details {
+            background: #0a0a0a;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+        
+        .machine-queue-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            margin: 5px 0;
+            background: #1a1a1a;
+            border-radius: 4px;
+            border: 1px solid #333;
+        }
+        
+        .machine-queue-item.overloaded {
+            border-color: #d32f2f;
+            background: #1a0a0a;
+        }
+        
+        .queue-status {
+            font-weight: bold;
+        }
+        
+        .queue-status.normal {
+            color: #81c784;
+        }
+        
+        .queue-status.warning {
+            color: #ffeb3b;
+        }
+        
+        .queue-status.overload {
+            color: #ff5252;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>V-Guard Reliability Lab Management System</h1>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('planning')">Planning</button>
+            <button class="tab" onclick="switchTab('progress')">Current Progress</button>
+            <button class="tab" onclick="switchTab('testing')">Test Results</button>
+            <button class="tab" onclick="switchTab('config')">Test Configuration</button>
+            <button class="tab" onclick="switchTab('resources')">Lab Resources</button>
+        </div>
+        
+        <!-- Planning Tab -->
+        <div id="planning" class="tab-content active">
+            <div class="grid">
+                <div class="metric-card" onclick="showMachineDetails()">
+                    <div class="metric-label">Machine Utilization</div>
+                    <div class="metric-value" id="machineUtilization">0%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="utilizationBar" style="width: 0%"></div>
+                    </div>
+                    <div class="metric-sublabel">Click for details</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Man Utilization</div>
+                    <div class="metric-value" id="manUtilization">0%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="manUtilizationBar" style="width: 0%"></div>
+                    </div>
+                    <div class="metric-sublabel" id="manUtilizationDetail">0/0 technicians busy</div>
+                </div>
+                <div class="metric-card" onclick="showActiveTests()">
+                    <div class="metric-label">Active Tests</div>
+                    <div class="metric-value" id="activeTests">0</div>
+                    <div class="metric-sublabel">In pipeline</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Current Lead Time</div>
+                    <div class="metric-value" id="currentLeadTime">0h</div>
+                    <div class="metric-sublabel">Est. completion</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Lab Capacity</div>
+                    <div class="metric-value" id="labCapacity">Normal</div>
+                    <div class="metric-sublabel" id="capacityMessage">Operating within limits</div>
+                </div>
+                <div class="metric-card" onclick="showProductStats()">
+                    <div class="metric-label">Total Received</div>
+                    <div class="metric-value" id="totalReceived">0</div>
+                    <div class="metric-sublabel">Click for breakdown</div>
+                </div>
+                <div class="metric-card" onclick="showCompletedStats()">
+                    <div class="metric-label">Products Passed</div>
+                    <div class="metric-value" id="completedPass">0</div>
+                    <div class="metric-sublabel">All tests passed</div>
+                </div>
+                <div class="metric-card" onclick="showFailedStats()">
+                    <div class="metric-label">NC (Non Conformity)</div>
+                    <div class="metric-value" id="failedTests">0</div>
+                    <div class="metric-sublabel">Products failed</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>📋 Add New Testing Request</h3>
+                <div class="form-grid">
+                    <div>
+                        <label>Product Type</label>
+                        <select id="productType" onchange="updatePreview()">
+                            <option value="">Select Product</option>
+                        </select>
+                        <div class="manage-categories">
+                            <input type="text" id="newCategory" placeholder="New category name">
+                            <button onclick="addProductCategory()" class="btn-secondary">Add</button>
+                            <button onclick="removeProductCategory()" class="btn-danger">Remove</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label>Product Classification</label>
+                        <select id="productClass" onchange="updatePreview()">
+                            <option value="">Select Classification</option>
+                            <option value="NP">NP - New Product</option>
+                            <option value="RP">RP - Running Product</option>
+                            <option value="ECN">ECN - Engineer Change Note</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Number of SKUs</label>
+                        <input type="number" id="numSKUs" min="1" value="1" onchange="updatePreview()">
+                    </div>
+                    <div>
+                        <label>Number of Samples per SKU</label>
+                        <input type="number" id="numSamples" min="1" value="1" onchange="updatePreview()">
+                    </div>
+                </div>
+                
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <h4>📊 Impact Analysis</h4>
+                    <div class="grid">
+                        <div>
+                            <strong>Power Consumption:</strong>
+                            <span id="previewPower">0 kW</span>
+                        </div>
+                        <div>
+                            <strong>Lead Time:</strong>
+                            <span id="previewLeadTime">0 hours</span>
+                        </div>
+                        <div>
+                            <strong>Completion Date:</strong>
+                            <span id="previewCompletion">-</span>
+                        </div>
+                        <div>
+                            <strong>Lab Status:</strong>
+                            <span id="previewStatus">Normal</span>
+                        </div>
+                    </div>
+                    <div id="capacityDetails"></div>
+                    <div id="machineQueuePreview"></div>
+                </div>
+                
+                <button onclick="submitProductRequest()" style="margin-top: 20px">Submit Request</button>
+            </div>
+            
+            <div class="card" id="sampleConfigSection" style="display: none;">
+                <h3>🔧 Configure Test Details</h3>
+                <div id="sampleConfigContainer"></div>
+                <button onclick="confirmTestConfiguration()" class="btn-success" style="margin-top: 20px">Confirm Configuration</button>
+            </div>
+        </div>
+        
+        <!-- Current Progress Tab -->
+        <div id="progress" class="tab-content">
+            <div class="card">
+                <h3>📈 Testing Timeline</h3>
+                <div id="testingTimeline" class="timeline">
+                    <!-- Timeline items will be populated here -->
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>📊 Active Tests Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Classification</th>
+                            <th>SKU</th>
+                            <th>Sample</th>
+                            <th>Current Test</th>
+                            <th>Progress</th>
+                            <th>Est. Completion</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activeTestsBody">
+                        <!-- Active tests will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Test Results Tab -->
+        <div id="testing" class="tab-content">
+            <div class="card">
+                <h3>📝 Update Test Results</h3>
+                <div class="form-grid">
+                    <div>
+                        <label>Select Test</label>
+                        <select id="testToUpdate">
+                            <option value="">Select a test to update</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Test Result</label>
+                        <select id="testResult">
+                            <option value="">Select Result</option>
+                            <option value="pass">Pass</option>
+                            <option value="fail">Fail</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top: 15px;">
+                    <label>Remarks (Optional)</label>
+                    <textarea id="testRemarks" rows="3" placeholder="Enter any observations or failure reasons..."></textarea>
+                </div>
+                <button onclick="updateTestResult()" class="btn-success" style="margin-top: 15px">Update Result</button>
+            </div>
+            
+            <div class="card">
+                <h3>❌ Failed Tests Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Classification</th>
+                            <th>SKU</th>
+                            <th>Sample</th>
+                            <th>Test Name</th>
+                            <th>Failed On</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="failedTestsBody">
+                        <!-- Failed tests will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Test Configuration Tab -->
+        <div id="config" class="tab-content">
+            <div class="card">
+                <h3>⚙️ Test Configuration</h3>
+                <p style="margin-bottom: 20px; color: #ccc;">Configure test parameters for each product category</p>
+                
+                <div class="form-grid">
+                    <div>
+                        <label>Product Category</label>
+                        <select id="configCategory">
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Test Name</label>
+                        <input type="text" id="testName" placeholder="e.g., Thermal Cycling">
+                    </div>
+                    <div>
+                        <label>Cycle Time</label>
+                        <div class="time-input-group">
+                            <input type="number" id="cycleHours" min="0" placeholder="0">
+                            <span>hrs</span>
+                            <input type="number" id="cycleMinutes" min="0" max="59" placeholder="0">
+                            <span>min</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label>Required Machines</label>
+                        <div id="selectedMachines" class="machine-selection"></div>
+                        <button onclick="openMachineSelector()" class="btn-secondary" style="margin-top: 10px;">
+                            Select Machines
+                        </button>
+                    </div>
+                    <div>
+                        <label>Power Consumption (kW)</label>
+                        <input type="number" id="powerConsumption" min="0" step="0.1" placeholder="5.5">
+                    </div>
+                    <div>
+                        <label>Technicians Required</label>
+                        <input type="number" id="techRequired" min="1" value="1">
+                    </div>
+                </div>
+                <button onclick="addTestConfig()" style="margin-top: 15px">Add Test Configuration</button>
+                
+                <table style="margin-top: 30px">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Test Name</th>
+                            <th>Cycle Time</th>
+                            <th>Required Machines</th>
+                            <th>Power (kW)</th>
+                            <th>Technicians</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="testConfigBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Lab Resources Tab -->
+        <div id="resources" class="tab-content">
+            <div class="card">
+                <h3>🏭 Machine Inventory</h3>
+                <div class="form-grid">
+                    <div>
+                        <label>Machine Name</label>
+                        <input type="text" id="machineName" placeholder="e.g., Thermal Chamber, Custom Tester">
+                    </div>
+                    <div>
+                        <label>Machine ID</label>
+                        <input type="text" id="machineId" placeholder="e.g., TC-001">
+                    </div>
+                </div>
+                <button onclick="addMachine()" style="margin-top: 15px">Add Machine</button>
+                
+                <table style="margin-top: 30px">
+                    <thead>
+                        <tr>
+                            <th>Machine Name</th>
+                            <th>Machine ID</th>
+                            <th>Current Status</th>
+                            <th>Queue</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="machineInventoryBody">
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card">
+                <h3>👥 Technician Team</h3>
+                <div class="form-grid">
+                    <div>
+                        <label>Technician Name</label>
+                        <input type="text" id="technicianName" placeholder="Enter name">
+                    </div>
+                    <div>
+                        <label>Employee ID</label>
+                        <input type="text" id="technicianId" placeholder="e.g., EMP001">
+                    </div>
+                </div>
+                <button onclick="addTechnician()" style="margin-top: 15px">Add Technician</button>
+                
+                <table style="margin-top: 30px">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Employee ID</th>
+                            <th>Current Status</th>
+                            <th>Assigned Tests</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="technicianTeamBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Machine Details Modal -->
+    <div id="machineModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Machine Utilization Details</h3>
+                <button class="close-btn" onclick="closeMachineModal()">&times;</button>
+            </div>
+            <div id="machineDetailsContent"></div>
+        </div>
+    </div>
+    
+    <!-- Active Tests Modal -->
+    <div id="activeTestsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Active Tests List</h3>
+                <button class="close-btn" onclick="closeActiveTestsModal()">&times;</button>
+            </div>
+            <div id="activeTestsContent"></div>
+        </div>
+    </div>
+    
+    <!-- Machine Selector Modal -->
+    <div id="machineSelectorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Required Machines</h3>
+                <button class="close-btn" onclick="closeMachineSelector()">&times;</button>
+            </div>
+            <div id="machineSelectorContent"></div>
+        </div>
+    </div>
+    
+    <!-- Product Stats Modal -->
+    <div id="productStatsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Product Statistics</h3>
+                <button class="close-btn" onclick="closeProductStatsModal()">&times;</button>
+            </div>
+            <div id="productStatsContent"></div>
+        </div>
+    </div>
+    
+    <!-- Export Button -->
+    <button class="export-btn" onclick="exportToExcel()" title="Export to Excel">📊</button>
+    
+    <script>
+        // Data structures
+        let labData = {
+            productCategories: ['geyser', 'ict', 'inverter', 'stabilizer'],
+            machines: [],
+            technicians: [],
+            testConfigs: {},
+            activeTests: [],
+            testQueue: [],
+            completedTests: [],
+            failedTests: [],
+            selectedMachinesForConfig: [],
+            machineOccupancy: {},
+            completedProducts: [],
+            failedProducts: []
+        };
+        
+        // Initialize default test configurations
+        labData.testConfigs = {
+            geyser: [
+                { 
+                    name: 'Thermal Cycling', 
+                    cycleTime: 4, 
+                    machines: ['thermal_chamber'], 
+                    power: 8, 
+                    technicians: 1 
+                },
+                { 
+                    name: 'Pressure Test', 
+                    cycleTime: 2, 
+                    machines: ['electrical_tester', 'pressure_gauge'], 
+                    power: 3, 
+                    technicians: 1 
+                }
+            ],
+            ict: [
+                { 
+                    name: 'Electrical Safety', 
+                    cycleTime: 1.5, 
+                    machines: ['hi_pot_tester', 'insulation_tester'], 
+                    power: 2, 
+                    technicians: 1 
+                },
+                { 
+                    name: 'EMC Test', 
+                    cycleTime: 3, 
+                    machines: ['emc_chamber'], 
+                    power: 4, 
+                    technicians: 2 
+                }
+            ],
+            inverter: [
+                { 
+                    name: 'Load Test', 
+                    cycleTime: 3, 
+                    machines: ['electrical_tester', 'load_bank'], 
+                    power: 10, 
+                    technicians: 1 
+                }
+            ],
+            stabilizer: [
+                { 
+                    name: 'Voltage Regulation', 
+                    cycleTime: 2.5, 
+                    machines: ['variac', 'multimeter'], 
+                    power: 5, 
+                    technicians: 1 
+                }
+            ]
+        };
+        
+        let currentRequest = null;
+        
+        // Initialize
+        function init() {
+            // Add some default machines
+            labData.machines = [
+                { type: 'thermal_chamber', name: 'Thermal Chamber 1', id: 'TC-001' },
+                { type: 'thermal_chamber', name: 'Thermal Chamber 2', id: 'TC-002' },
+                { type: 'electrical_tester', name: 'Electrical Tester 1', id: 'ET-001' },
+                { type: 'electrical_tester', name: 'Electrical Tester 2', id: 'ET-002' },
+                { type: 'hi_pot_tester', name: 'Hi-Pot Tester', id: 'HPT-001' },
+                { type: 'pressure_gauge', name: 'Pressure Gauge', id: 'PG-001' },
+                { type: 'insulation_tester', name: 'Insulation Tester', id: 'IT-001' },
+                { type: 'emc_chamber', name: 'EMC Chamber', id: 'EMC-001' },
+                { type: 'load_bank', name: 'Load Bank', id: 'LB-001' },
+                { type: 'variac', name: 'Variac', id: 'VAR-001' },
+                { type: 'multimeter', name: 'Multimeter', id: 'MM-001' }
+            ];
+            
+            // Add some default technicians
+            labData.technicians = [
+                { name: 'John Doe', id: 'EMP001', assignedTests: [] },
+                { name: 'Jane Smith', id: 'EMP002', assignedTests: [] },
+                { name: 'Mike Johnson', id: 'EMP003', assignedTests: [] }
+            ];
+            
+            updateProductDropdowns();
+            updateAllTables();
+            updateMetrics();
+        }
+        
+        // Get date key for tracking (YYYY-MM-DD)
+        function getDateKey(date) {
+            return date.toISOString().split('T')[0];
+        }
+        
+        // Get hours remaining in the day from a given time
+        function getHoursRemainingInDay(date) {
+            const endOfDay = new Date(date);
+            endOfDay.setHours(23, 59, 59, 999);
+            const hoursRemaining = (endOfDay - date) / (1000 * 60 * 60);
+            return Math.max(0, hoursRemaining);
+        }
+        
+        // Calculate remaining test hours for an active test
+        function getRemainingTestHours(test) {
+            const now = new Date();
+            const estimatedCompletion = new Date(test.estimatedCompletion);
+            const remainingMilliseconds = estimatedCompletion - now;
+            return Math.max(0, remainingMilliseconds / (1000 * 60 * 60));
+        }
+        
+        // Calculate machine utilization for today
+        function calculateMachineUtilization() {
+            const now = new Date();
+            const today = getDateKey(now);
+            const hoursRemainingToday = getHoursRemainingInDay(now);
+            
+            let totalUtilization = 0;
+            let machineCount = 0;
+            
+            labData.machines.forEach(machine => {
+                let todayBusyHours = 0;
+                
+                labData.activeTests.forEach(test => {
+                    if (test.assignedMachines && test.assignedMachines.includes(machine.id)) {
+                        const remainingTestHours = getRemainingTestHours(test);
+                        const hoursInToday = Math.min(remainingTestHours, hoursRemainingToday);
+                        todayBusyHours += hoursInToday;
+                    }
+                });
+                
+                let utilization = 0;
+                if (hoursRemainingToday > 0) {
+                    utilization = Math.min((todayBusyHours / hoursRemainingToday) * 100, 100);
+                }
+                
+                totalUtilization += utilization;
+                machineCount++;
+            });
+            
+            return machineCount > 0 ? totalUtilization / machineCount : 0;
+        }
+        
+        // Calculate current and projected machine queues
+        function calculateMachineQueues(additionalRequirements = {}) {
+            const machineQueues = {};
+            
+            // Group machines by type
+            const machinesByType = {};
+            labData.machines.forEach(machine => {
+                if (!machinesByType[machine.type]) {
+                    machinesByType[machine.type] = [];
+                }
+                machinesByType[machine.type].push(machine);
+            });
+            
+            // Calculate current state for each machine type
+            Object.keys(machinesByType).forEach(machineType => {
+                const machines = machinesByType[machineType];
+                let activeTests = 0;
+                let pendingTests = 0;
+                
+                // Count active tests
+                machines.forEach(machine => {
+                    labData.activeTests.forEach(test => {
+                        if (test.assignedMachines && test.assignedMachines.includes(machine.id)) {
+                            activeTests++;
+                        }
+                    });
+                });
+                
+                // Count pending tests
+                labData.testQueue.forEach(request => {
+                    request.samples.forEach(sample => {
+                        if (sample.status === 'pending' && sample.tests.length > 0) {
+                            const currentTestConfig = sample.testConfigs[sample.currentTest];
+                            if (currentTestConfig && currentTestConfig.machines.includes(machineType)) {
+                                pendingTests++;
+                            }
+                        }
+                    });
+                });
+                
+                // Add additional requirements from preview
+                const additionalTests = additionalRequirements[machineType] || 0;
+                
+                // Calculate queue distribution
+                const testsPerMachine = Math.ceil((activeTests + pendingTests + additionalTests) / machines.length);
+                const queuePerMachine = Math.max(0, testsPerMachine - 1);
+                
+                machineQueues[machineType] = {
+                    machines: machines,
+                    currentActive: activeTests,
+                    currentPending: pendingTests,
+                    additionalTests: additionalTests,
+                    totalTests: activeTests + pendingTests + additionalTests,
+                    queuePerMachine: queuePerMachine,
+                    isOverloaded: queuePerMachine > 2
+                };
+            });
+            
+            return machineQueues;
+        }
+        
+        // IMPROVED LEAD TIME CALCULATION - takes selected tests into account
+        function calculateProductLeadTimeFromUI(productType, numSKUs, numSamples) {
+            const tests = labData.testConfigs[productType] || [];
+            if (tests.length === 0) return 0;
+            
+            // Check if sample configuration is already displayed
+            const sampleConfigSection = document.getElementById('sampleConfigSection');
+            if (sampleConfigSection && sampleConfigSection.style.display !== 'none') {
+                // Get selected tests from the UI
+                let totalLeadTime = 0;
+                const machinesByType = {};
+                
+                labData.machines.forEach(machine => {
+                    if (!machinesByType[machine.type]) {
+                        machinesByType[machine.type] = 0;
+                    }
+                    machinesByType[machine.type]++;
+                });
+                
+                // Collect all selected tests and their sequences
+                const selectedTestsBySequence = {};
+                
+                for (let sku = 1; sku <= numSKUs; sku++) {
+                    for (let sample = 1; sample <= numSamples; sample++) {
+                        const sampleId = `${document.getElementById('productClass').value}-${productType}-SKU${sku}-S${sample}`;
+                        
+                        tests.forEach((test, index) => {
+                            const checkbox = document.getElementById(`${sampleId}-test-${index}`);
+                            const seqInput = document.getElementById(`${sampleId}-seq-${index}`);
+                            
+                            if (checkbox && checkbox.checked && seqInput) {
+                                const sequence = parseInt(seqInput.value) || (index + 1);
+                                if (!selectedTestsBySequence[sequence]) {
+                                    selectedTestsBySequence[sequence] = { test: test, count: 0 };
+                                }
+                                selectedTestsBySequence[sequence].count++;
+                            }
+                        });
+                    }
+                }
+                
+                // Calculate lead time based on selected tests in sequence order
+                const sequences = Object.keys(selectedTestsBySequence).sort((a, b) => parseInt(a) - parseInt(b));
+                
+                sequences.forEach(seq => {
+                    const testData = selectedTestsBySequence[seq];
+                    const test = testData.test;
+                    const totalSamplesForTest = testData.count;
+                    
+                    let testLeadTime = 0;
+                    
+                    // Find the bottleneck machine
+                    let bottleneckMachineCount = Infinity;
+                    test.machines.forEach(machineType => {
+                        const availableCount = machinesByType[machineType] || 0;
+                        if (availableCount < bottleneckMachineCount) {
+                            bottleneckMachineCount = availableCount;
+                        }
+                    });
+                    
+                    if (bottleneckMachineCount === 0 || bottleneckMachineCount === Infinity) {
+                        testLeadTime = test.cycleTime * totalSamplesForTest;
+                    } else {
+                        const batchesNeeded = Math.ceil(totalSamplesForTest / bottleneckMachineCount);
+                        testLeadTime = test.cycleTime * batchesNeeded;
+                    }
+                    
+                    totalLeadTime += testLeadTime;
+                });
+                
+                return totalLeadTime;
+            } else {
+                // Use default calculation if sample config not shown yet
+                return calculateProductLeadTime(productType, numSKUs, numSamples);
+            }
+        }
+        
+        // ORIGINAL LEAD TIME CALCULATION (for initial preview)
+        function calculateProductLeadTime(productType, numSKUs, numSamples) {
+            const tests = labData.testConfigs[productType] || [];
+            if (tests.length === 0) return 0;
+            
+            // Get machine availability by type
+            const machinesByType = {};
+            labData.machines.forEach(machine => {
+                if (!machinesByType[machine.type]) {
+                    machinesByType[machine.type] = 0;
+                }
+                machinesByType[machine.type]++;
+            });
+            
+            let totalLeadTime = 0;
+            const totalSamples = numSKUs * numSamples;
+            
+            // Calculate lead time for each test in sequence
+            tests.forEach(test => {
+                let testLeadTime = 0;
+                
+                // Find the bottleneck machine (machine type with least availability)
+                let bottleneckMachineCount = Infinity;
+                test.machines.forEach(machineType => {
+                    const availableCount = machinesByType[machineType] || 0;
+                    if (availableCount < bottleneckMachineCount) {
+                        bottleneckMachineCount = availableCount;
+                    }
+                });
+                
+                if (bottleneckMachineCount === 0 || bottleneckMachineCount === Infinity) {
+                    // No machines available for this test
+                    testLeadTime = test.cycleTime * totalSamples;
+                } else {
+                    // Calculate how many batches needed based on bottleneck
+                    const batchesNeeded = Math.ceil(totalSamples / bottleneckMachineCount);
+                    testLeadTime = test.cycleTime * batchesNeeded;
+                }
+                
+                totalLeadTime += testLeadTime;
+            });
+            
+            return totalLeadTime;
+        }
+        
+        // Calculate total lead time for all queued tests with improved logic
+        function calculateTotalLabLeadTime() {
+            // Create a map to track each sample's total remaining test time
+            const sampleTestTimes = {};
+            
+            // Process active tests - add remaining time for current test
+            labData.activeTests.forEach(test => {
+                const remainingHours = getRemainingTestHours(test);
+                if (!sampleTestTimes[test.sampleId]) {
+                    sampleTestTimes[test.sampleId] = { 
+                        currentTime: 0, 
+                        pendingTime: 0,
+                        totalTime: 0,
+                        tests: []
+                    };
+                }
+                sampleTestTimes[test.sampleId].currentTime = remainingHours;
+            });
+            
+            // Process pending tests in queue
+            labData.testQueue.forEach(request => {
+                request.samples.forEach(sample => {
+                    if (!sampleTestTimes[sample.id]) {
+                        sampleTestTimes[sample.id] = { 
+                            currentTime: 0, 
+                            pendingTime: 0,
+                            totalTime: 0,
+                            tests: []
+                        };
+                    }
+                    
+                    // For samples that are in-progress, add remaining tests
+                    if (sample.status === 'in-progress') {
+                        // Add time for tests after the current one
+                        for (let i = sample.currentTest + 1; i < sample.tests.length; i++) {
+                            const testConfig = sample.testConfigs[i];
+                            sampleTestTimes[sample.id].pendingTime += testConfig.cycleTime;
+                            sampleTestTimes[sample.id].tests.push({
+                                name: sample.tests[i],
+                                duration: testConfig.cycleTime,
+                                machines: testConfig.machines
+                            });
+                        }
+                    } else if (sample.status === 'pending') {
+                        // For pending samples, add all tests
+                        for (let i = sample.currentTest; i < sample.tests.length; i++) {
+                            const testConfig = sample.testConfigs[i];
+                            sampleTestTimes[sample.id].pendingTime += testConfig.cycleTime;
+                            sampleTestTimes[sample.id].tests.push({
+                                name: sample.tests[i],
+                                duration: testConfig.cycleTime,
+                                machines: testConfig.machines
+                            });
+                        }
+                    }
+                    
+                    sampleTestTimes[sample.id].totalTime = 
+                        sampleTestTimes[sample.id].currentTime + sampleTestTimes[sample.id].pendingTime;
+                });
+            });
+            
+            // Now simulate the scheduling to find actual completion time
+            const testSchedule = {};
+            
+            // Collect all tests that need to be scheduled
+            const allTests = [];
+            
+            // Add currently active tests
+            labData.activeTests.forEach(test => {
+                const remainingHours = getRemainingTestHours(test);
+                allTests.push({
+                    sampleId: test.sampleId,
+                    testName: test.test,
+                    duration: remainingHours,
+                    machines: test.machines,
+                    isActive: true,
+                    sequence: 0
+                });
+            });
+            
+            // Add pending tests from queue
+            labData.testQueue.forEach(request => {
+                request.samples.forEach(sample => {
+                    if (sample.status === 'in-progress') {
+                        // Add remaining tests for in-progress samples
+                        for (let i = sample.currentTest + 1; i < sample.tests.length; i++) {
+                            const testConfig = sample.testConfigs[i];
+                            allTests.push({
+                                sampleId: sample.id,
+                                testName: sample.tests[i],
+                                duration: testConfig.cycleTime,
+                                machines: testConfig.machines,
+                                isActive: false,
+                                sequence: i
+                            });
+                        }
+                    } else if (sample.status === 'pending') {
+                        // Add all tests for pending samples
+                        for (let i = sample.currentTest; i < sample.tests.length; i++) {
+                            const testConfig = sample.testConfigs[i];
+                            allTests.push({
+                                sampleId: sample.id,
+                                testName: sample.tests[i],
+                                duration: testConfig.cycleTime,
+                                machines: testConfig.machines,
+                                isActive: false,
+                                sequence: i
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Group by machine type and calculate load
+            const machineLoads = {};
+            
+            allTests.forEach(test => {
+                test.machines.forEach(machineType => {
+                    if (!machineLoads[machineType]) {
+                        const machineCount = labData.machines.filter(m => m.type === machineType).length;
+                        if (machineCount > 0) {
+                            machineLoads[machineType] = {
+                                count: machineCount,
+                                loads: new Array(machineCount).fill(0),
+                                tests: []
+                            };
+                        }
+                    }
+                    
+                    if (machineLoads[machineType]) {
+                        machineLoads[machineType].tests.push(test);
+                    }
+                });
+            });
+            
+            // Calculate the maximum completion time across all machine types
+            let maxCompletionTime = 0;
+            
+            Object.entries(machineLoads).forEach(([machineType, data]) => {
+                // Sort tests by duration (longest first for better load balancing)
+                data.tests.sort((a, b) => b.duration - a.duration);
+                
+                // Distribute tests across available machines of this type
+                data.tests.forEach(test => {
+                    // Find machine with minimum load
+                    let minLoadIndex = 0;
+                    let minLoad = data.loads[0];
+                    
+                    for (let i = 1; i < data.loads.length; i++) {
+                        if (data.loads[i] < minLoad) {
+                            minLoad = data.loads[i];
+                            minLoadIndex = i;
+                        }
+                    }
+                    
+                    // Assign test to machine with minimum load
+                    data.loads[minLoadIndex] += test.duration;
+                });
+                
+                // The completion time for this machine type is the maximum load
+                const machineTypeCompletionTime = Math.max(...data.loads);
+                maxCompletionTime = Math.max(maxCompletionTime, machineTypeCompletionTime);
+            });
+            
+            // Consider sequential dependencies for each sample
+            let maxSampleCompletionTime = 0;
+            Object.entries(sampleTestTimes).forEach(([sampleId, times]) => {
+                maxSampleCompletionTime = Math.max(maxSampleCompletionTime, times.totalTime);
+            });
+            
+            // Return the maximum of machine-based and sample-based calculations
+            // This ensures we account for both machine constraints and sequential test dependencies
+            return Math.max(maxCompletionTime, maxSampleCompletionTime);
+        }
+        
+        // Add hours to machine occupancy
+        function addMachineOccupancy(machineId, startDate, hours) {
+            if (!labData.machineOccupancy[machineId]) {
+                labData.machineOccupancy[machineId] = {};
+            }
+            
+            let remainingHours = hours;
+            let currentDate = new Date(startDate);
+            
+            while (remainingHours > 0) {
+                const dateKey = getDateKey(currentDate);
+                const hoursToEndOfDay = 24 - currentDate.getHours();
+                const hoursForThisDay = Math.min(remainingHours, hoursToEndOfDay);
+                
+                if (!labData.machineOccupancy[machineId][dateKey]) {
+                    labData.machineOccupancy[machineId][dateKey] = 0;
+                }
+                
+                labData.machineOccupancy[machineId][dateKey] += hoursForThisDay;
+                
+                remainingHours -= hoursForThisDay;
+                currentDate = new Date(currentDate);
+                currentDate.setDate(currentDate.getDate() + 1);
+                currentDate.setHours(0, 0, 0, 0);
+            }
+        }
+        
+        // Remove hours from machine occupancy
+        function removeMachineOccupancy(machineId, startDate, hours) {
+            if (!labData.machineOccupancy[machineId]) return;
+            
+            let remainingHours = hours;
+            let currentDate = new Date(startDate);
+            
+            while (remainingHours > 0 && labData.machineOccupancy[machineId]) {
+                const dateKey = getDateKey(currentDate);
+                if (labData.machineOccupancy[machineId][dateKey]) {
+                    const hoursToRemove = Math.min(remainingHours, labData.machineOccupancy[machineId][dateKey]);
+                    labData.machineOccupancy[machineId][dateKey] -= hoursToRemove;
+                    
+                    if (labData.machineOccupancy[machineId][dateKey] <= 0) {
+                        delete labData.machineOccupancy[machineId][dateKey];
+                    }
+                    
+                    remainingHours -= hoursToRemove;
+                }
+                
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+        }
+        
+        // Get unique product ID from sample ID
+        function getProductId(sampleId) {
+            const parts = sampleId.split('-');
+            return parts.slice(0, -1).join('-');
+        }
+        
+        // Check if product has completed all tests
+        function checkProductCompletion(request, productId) {
+            const productSamples = request.samples.filter(s => getProductId(s.id) === productId);
+            const allCompleted = productSamples.every(sample => 
+                sample.status === 'completed' && 
+                sample.tests.every(testName => 
+                    sample.testResults[testName] && sample.testResults[testName].result
+                )
+            );
+            
+            if (allCompleted) {
+                const allPassed = productSamples.every(sample => 
+                    sample.tests.every(testName => 
+                        sample.testResults[testName] && sample.testResults[testName].result === 'pass'
+                    )
+                );
+                
+                const productData = {
+                    productId: productId,
+                    productType: request.productType,
+                    productClass: request.productClass,
+                    completedAt: new Date()
+                };
+                
+                if (allPassed) {
+                    if (!labData.completedProducts.find(p => p.productId === productId)) {
+                        labData.completedProducts.push(productData);
+                    }
+                } else {
+                    if (!labData.failedProducts.find(p => p.productId === productId)) {
+                        labData.failedProducts.push(productData);
+                    }
+                }
+            }
+        }
+        
+        // Product Category Management
+        function updateProductDropdowns() {
+            const productSelect = document.getElementById('productType');
+            const configSelect = document.getElementById('configCategory');
+            
+            productSelect.innerHTML = '<option value="">Select Product</option>';
+            configSelect.innerHTML = '<option value="">Select Category</option>';
+            
+            labData.productCategories.forEach(cat => {
+                productSelect.innerHTML += `<option value="${cat}">${cat.toUpperCase()}</option>`;
+                configSelect.innerHTML += `<option value="${cat}">${cat.toUpperCase()}</option>`;
+            });
+        }
+        
+        function addProductCategory() {
+            const newCat = document.getElementById('newCategory').value.trim().toLowerCase();
+            if (!newCat) {
+                showAlert('Please enter a category name', 'warning');
+                return;
+            }
+            
+            if (labData.productCategories.includes(newCat)) {
+                showAlert('Category already exists', 'error');
+                return;
+            }
+            
+            labData.productCategories.push(newCat);
+            labData.testConfigs[newCat] = [];
+            updateProductDropdowns();
+            document.getElementById('newCategory').value = '';
+            showAlert('Category added successfully', 'success');
+        }
+        
+        function removeProductCategory() {
+            const selected = document.getElementById('productType').value;
+            if (!selected) {
+                showAlert('Please select a category to remove', 'warning');
+                return;
+            }
+            
+            if (confirm(`Remove category "${selected.toUpperCase()}" and all its test configurations?`)) {
+                labData.productCategories = labData.productCategories.filter(cat => cat !== selected);
+                delete labData.testConfigs[selected];
+                updateProductDropdowns();
+                updateTestConfigTable();
+                showAlert('Category removed successfully', 'success');
+            }
+        }
+        
+        // Tab switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            
+            if (tabName === 'progress') {
+                updateProgressTab();
+            } else if (tabName === 'testing') {
+                updateTestingTab();
+            } else if (tabName === 'resources') {
+                updateMachineTable();
+                updateTechnicianTable();
+            }
+        }
+        
+        // Planning Tab Functions - UPDATED
+        function updatePreview() {
+            const productType = document.getElementById('productType').value;
+            const productClass = document.getElementById('productClass').value;
+            const numSKUs = parseInt(document.getElementById('numSKUs').value) || 0;
+            const numSamples = parseInt(document.getElementById('numSamples').value) || 0;
+            
+            if (!productType || !productClass || numSKUs === 0 || numSamples === 0) {
+                document.getElementById('previewSection').style.display = 'none';
+                return;
+            }
+            
+            const tests = labData.testConfigs[productType] || [];
+            let totalPower = 0;
+            let machineRequirements = {};
+            let technicianHours = 0;
+            
+            // Calculate using selected tests if sample config is visible
+            const totalLeadTime = calculateProductLeadTimeFromUI(productType, numSKUs, numSamples);
+            
+            // Calculate machine requirements based on selected tests if visible
+            const sampleConfigSection = document.getElementById('sampleConfigSection');
+            if (sampleConfigSection && sampleConfigSection.style.display !== 'none') {
+                // Reset requirements
+                machineRequirements = {};
+                totalPower = 0;
+                technicianHours = 0;
+                
+                for (let sku = 1; sku <= numSKUs; sku++) {
+                    for (let sample = 1; sample <= numSamples; sample++) {
+                        const sampleId = `${productClass}-${productType}-SKU${sku}-S${sample}`;
+                        
+                        tests.forEach((test, index) => {
+                            const checkbox = document.getElementById(`${sampleId}-test-${index}`);
+                            if (checkbox && checkbox.checked) {
+                                totalPower += test.power;
+                                technicianHours += test.cycleTime * test.technicians;
+                                
+                                test.machines.forEach(machine => {
+                                    if (!machineRequirements[machine]) {
+                                        machineRequirements[machine] = 0;
+                                    }
+                                    machineRequirements[machine]++;
+                                });
+                            }
+                        });
+                    }
+                }
+            } else {
+                // Use default calculation
+                tests.forEach(test => {
+                    const testInstances = numSKUs * numSamples;
+                    totalPower += test.power * numSamples;
+                    technicianHours += test.cycleTime * test.technicians * testInstances;
+                    
+                    test.machines.forEach(machine => {
+                        if (!machineRequirements[machine]) {
+                            machineRequirements[machine] = 0;
+                        }
+                        machineRequirements[machine] += testInstances;
+                    });
+                });
+            }
+            
+            // Calculate machine queues with the new requirements
+            const machineQueues = calculateMachineQueues(machineRequirements);
+            
+            const capacityAnalysis = analyzeCapacity(machineRequirements, technicianHours, machineQueues);
+            const completionDate = new Date();
+            completionDate.setHours(completionDate.getHours() + totalLeadTime);
+            
+            document.getElementById('previewPower').textContent = totalPower.toFixed(1) + ' kW';
+            document.getElementById('previewLeadTime').textContent = totalLeadTime.toFixed(1) + ' hours';
+            document.getElementById('previewCompletion').textContent = formatDateTime(completionDate);
+            
+            const statusElement = document.getElementById('previewStatus');
+            const detailsElement = document.getElementById('capacityDetails');
+            const queuePreviewElement = document.getElementById('machineQueuePreview');
+            
+            statusElement.textContent = capacityAnalysis.status;
+            statusElement.style.color = 
+                capacityAnalysis.status === 'OVERLOAD' ? '#ff5252' : 
+                capacityAnalysis.status === 'High Load' ? '#ffeb3b' : '#81c784';
+            
+            if (capacityAnalysis.details.length > 0) {
+                detailsElement.innerHTML = `
+                    <div class="overload-details">
+                        <strong>⚠️ Capacity Issues:</strong>
+                        <ul>
+                            ${capacityAnalysis.details.map(d => `<li>${d}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            } else {
+                detailsElement.innerHTML = '';
+            }
+            
+            // Show machine queue preview
+            if (Object.keys(machineQueues).length > 0) {
+                let queueHtml = '<div class="machine-queue-details"><h5>📊 Machine Queue Forecast:</h5>';
+                
+                Object.entries(machineQueues).forEach(([machineType, queueData]) => {
+                    if (queueData.additionalTests > 0) {
+                        const statusClass = queueData.isOverloaded ? 'overload' : 
+                                          queueData.queuePerMachine > 1 ? 'warning' : 'normal';
+                        const statusText = queueData.isOverloaded ? 'OVERLOADED' : 
+                                         queueData.queuePerMachine > 1 ? 'High Load' : 'Normal';
+                        
+                        queueHtml += `
+                            <div class="machine-queue-item ${queueData.isOverloaded ? 'overloaded' : ''}">
+                                <div>
+                                    <strong>${machineType.replace(/_/g, ' ').toUpperCase()}</strong>
+                                    <div style="font-size: 0.85rem; color: #888;">
+                                        ${queueData.machines.length} machine(s) available
+                                    </div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="queue-status ${statusClass}">
+                                        Queue: ${queueData.queuePerMachine}
+                                    </div>
+                                    <div style="font-size: 0.85rem; color: #888;">
+                                        ${statusText}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+                
+                queueHtml += '</div>';
+                queuePreviewElement.innerHTML = queueHtml;
+            } else {
+                queuePreviewElement.innerHTML = '';
+            }
+            
+            document.getElementById('previewSection').style.display = 'block';
+        }
+        
+        function analyzeCapacity(machineRequirements, technicianHours, machineQueues) {
+            let status = 'Normal';
+            let details = [];
+            let overloadedMachines = [];
+            
+            Object.entries(machineQueues).forEach(([machineType, queueData]) => {
+                if (queueData.machines.length === 0 && queueData.additionalTests > 0) {
+                    status = 'OVERLOAD';
+                    details.push(`No ${machineType.replace(/_/g, ' ')} available`);
+                } else if (queueData.isOverloaded) {
+                    status = 'OVERLOAD';
+                    overloadedMachines.push(machineType);
+                    details.push(`${machineType.replace(/_/g, ' ').toUpperCase()} queue will exceed 2 (projected queue: ${queueData.queuePerMachine})`);
+                } else if (queueData.queuePerMachine > 1 && status !== 'OVERLOAD') {
+                    status = 'High Load';
+                }
+            });
+            
+            const availableTechnicians = labData.technicians.filter(t => t.assignedTests.length === 0).length;
+            const requiredTechnicians = Math.ceil(technicianHours / 8);
+            
+            if (requiredTechnicians > availableTechnicians) {
+                status = status === 'Normal' ? 'High Load' : status;
+                details.push(`Need ${requiredTechnicians} technicians, only ${availableTechnicians} available`);
+            }
+            
+            if (overloadedMachines.length > 0) {
+                details.push('💡 Recommendation: Consider scheduling tests at different times or adding more machines');
+            }
+            
+            return { status, details };
+        }
+        
+        function submitProductRequest() {
+            const productType = document.getElementById('productType').value;
+            const productClass = document.getElementById('productClass').value;
+            const numSKUs = parseInt(document.getElementById('numSKUs').value);
+            const numSamples = parseInt(document.getElementById('numSamples').value);
+            
+            if (!productType || !productClass || !numSKUs || !numSamples) {
+                showAlert('Please fill all fields', 'warning');
+                return;
+            }
+            
+            currentRequest = {
+                id: Date.now(),
+                productType,
+                productClass,
+                numSKUs,
+                numSamples,
+                submittedAt: new Date(),
+                samples: []
+            };
+            
+            generateSampleConfig();
+            document.getElementById('sampleConfigSection').style.display = 'block';
+            
+            showAlert('Request submitted! Please configure test details.', 'info');
+        }
+        
+        function generateSampleConfig() {
+            const container = document.getElementById('sampleConfigContainer');
+            container.innerHTML = '';
+            
+            const tests = labData.testConfigs[currentRequest.productType] || [];
+            
+            for (let sku = 1; sku <= currentRequest.numSKUs; sku++) {
+                for (let sample = 1; sample <= currentRequest.numSamples; sample++) {
+                    const sampleId = `${currentRequest.productClass}-${currentRequest.productType}-SKU${sku}-S${sample}`;
+                    
+                    const sampleDiv = document.createElement('div');
+                    sampleDiv.className = 'sample-config';
+                    sampleDiv.innerHTML = `
+                        <h4>${currentRequest.productClass} - SKU ${sku} - Sample ${sample}</h4>
+                        
+                        <div style="margin: 15px 0;">
+                            <label>Select Tests:</label>
+                            <div class="checkbox-group">
+                                ${tests.map((test, index) => `
+                                    <div class="checkbox-wrapper">
+                                        <input type="checkbox" id="${sampleId}-test-${index}" 
+                                               value="${test.name}" checked
+                                               onchange="updateTestSequence('${sampleId}')">
+                                        <label for="${sampleId}-test-${index}">${test.name}</label>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div style="margin: 15px 0;">
+                            <label>Assign Technician:</label>
+                            <select id="${sampleId}-technician">
+                                <option value="">Auto-assign</option>
+                                ${labData.technicians.map(tech => 
+                                    `<option value="${tech.name}">${tech.name} (${tech.id})</option>`
+                                ).join('')}
+                            </select>
+                        </div>
+                        
+                        <div style="margin: 15px 0;">
+                            <label>Test Sequence (Set order for selected tests):</label>
+                            <div class="test-sequence" id="${sampleId}-sequence">
+                                ${tests.map((test, index) => `
+                                    <div class="sequence-item" id="${sampleId}-seq-item-${index}">
+                                        <input type="number" id="${sampleId}-seq-${index}" 
+                                               value="${index + 1}" min="1" max="${tests.length}"
+                                               onchange="validateSequence('${sampleId}')">
+                                        <span>${test.name}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    
+                    container.appendChild(sampleDiv);
+                }
+            }
+            
+            // Update preview after generating sample config
+            updatePreview();
+        }
+        
+        // UPDATED: Now calls updatePreview when tests are selected/deselected
+        function updateTestSequence(sampleId) {
+            const tests = labData.testConfigs[currentRequest.productType] || [];
+            tests.forEach((test, index) => {
+                const checkbox = document.getElementById(`${sampleId}-test-${index}`);
+                const seqItem = document.getElementById(`${sampleId}-seq-item-${index}`);
+                const seqInput = document.getElementById(`${sampleId}-seq-${index}`);
+                
+                if (checkbox.checked) {
+                    seqItem.style.display = 'flex';
+                    seqInput.disabled = false;
+                } else {
+                    seqItem.style.display = 'none';
+                    seqInput.disabled = true;
+                }
+            });
+            
+            validateSequence(sampleId);
+            // UPDATE PREVIEW WHEN TESTS ARE CHANGED
+            updatePreview();
+        }
+        
+        // UPDATED: Now calls updatePreview when sequence is validated
+        function validateSequence(sampleId) {
+            const tests = labData.testConfigs[currentRequest.productType] || [];
+            const sequences = [];
+            
+            tests.forEach((test, index) => {
+                const checkbox = document.getElementById(`${sampleId}-test-${index}`);
+                const seqInput = document.getElementById(`${sampleId}-seq-${index}`);
+                
+                if (checkbox.checked && seqInput.value) {
+                    sequences.push(parseInt(seqInput.value));
+                }
+            });
+            
+            const hasDuplicates = sequences.length !== new Set(sequences).size;
+            if (hasDuplicates) {
+                showAlert('Duplicate sequence numbers detected! Please use unique numbers.', 'warning');
+            }
+            
+            // UPDATE PREVIEW WHEN SEQUENCE CHANGES
+            updatePreview();
+        }
+        
+        function confirmTestConfiguration() {
+            if (!currentRequest) return;
+            
+            const tests = labData.testConfigs[currentRequest.productType] || [];
+            
+            for (let sku = 1; sku <= currentRequest.numSKUs; sku++) {
+                for (let sample = 1; sample <= currentRequest.numSamples; sample++) {
+                    const sampleId = `${currentRequest.productClass}-${currentRequest.productType}-SKU${sku}-S${sample}`;
+                    
+                    const selectedTests = [];
+                    tests.forEach((test, index) => {
+                        const checkbox = document.getElementById(`${sampleId}-test-${index}`);
+                        if (checkbox && checkbox.checked) {
+                            const seqInput = document.getElementById(`${sampleId}-seq-${index}`);
+                            selectedTests.push({
+                                name: test.name,
+                                sequence: parseInt(seqInput.value) || (index + 1),
+                                config: test
+                            });
+                        }
+                    });
+                    
+                    selectedTests.sort((a, b) => a.sequence - b.sequence);
+                    
+                    const technician = document.getElementById(`${sampleId}-technician`).value;
+                    
+                    const sampleData = {
+                        id: sampleId,
+                        sku: sku,
+                        sampleNumber: sample,
+                        tests: selectedTests.map(t => t.name),
+                        testConfigs: selectedTests.map(t => t.config),
+                        technician: technician || 'Auto-assigned',
+                        status: 'pending',
+                        currentTest: 0,
+                        testResults: {}
+                    };
+                    
+                    currentRequest.samples.push(sampleData);
+                }
+            }
+            
+            labData.testQueue.push(currentRequest);
+            processTestQueue();
+            
+            document.getElementById('productType').value = '';
+            document.getElementById('productClass').value = '';
+            document.getElementById('numSKUs').value = '1';
+            document.getElementById('numSamples').value = '1';
+            document.getElementById('previewSection').style.display = 'none';
+            document.getElementById('sampleConfigSection').style.display = 'none';
+            
+            currentRequest = null;
+            
+            updateMetrics();
+            showAlert('Test configuration confirmed!', 'success');
+        }
+        
+        function processTestQueue() {
+            labData.testQueue.forEach(request => {
+                request.samples.forEach(sample => {
+                    if (sample.status === 'pending' && sample.tests.length > 0) {
+                        const currentTestName = sample.tests[sample.currentTest];
+                        const testConfig = sample.testConfigs[sample.currentTest];
+                        
+                        if (testConfig) {
+                            let selectedMachines = [];
+                            let canStart = true;
+                            
+                            for (const machineType of testConfig.machines) {
+                                const availableMachines = labData.machines.filter(m => m.type === machineType);
+                                
+                                if (availableMachines.length === 0) {
+                                    canStart = false;
+                                    break;
+                                }
+                                
+                                let bestMachine = null;
+                                let lowestQueue = Infinity;
+                                
+                                availableMachines.forEach(machine => {
+                                    let machineQueue = 0;
+                                    labData.activeTests.forEach(test => {
+                                        if (test.assignedMachines && test.assignedMachines.includes(machine.id)) {
+                                            machineQueue++;
+                                        }
+                                    });
+                                    
+                                    if (machineQueue < lowestQueue && machineQueue < 2) {
+                                        lowestQueue = machineQueue;
+                                        bestMachine = machine;
+                                    }
+                                });
+                                
+                                if (bestMachine) {
+                                    selectedMachines.push(bestMachine);
+                                } else {
+                                    canStart = false;
+                                    break;
+                                }
+                            }
+                            
+                            if (canStart && selectedMachines.length === testConfig.machines.length) {
+                                sample.status = 'in-progress';
+                                sample.startTime = new Date();
+                                sample.estimatedCompletion = new Date();
+                                sample.estimatedCompletion.setHours(
+                                    sample.estimatedCompletion.getHours() + testConfig.cycleTime
+                                );
+                                
+                                selectedMachines.forEach(machine => {
+                                    addMachineOccupancy(machine.id, new Date(), testConfig.cycleTime);
+                                });
+                                
+                                labData.activeTests.push({
+                                    requestId: request.id,
+                                    productClass: request.productClass,
+                                    sampleId: sample.id,
+                                    test: currentTestName,
+                                    machines: testConfig.machines,
+                                    assignedMachines: selectedMachines.map(m => m.id),
+                                    assignedMachineNames: selectedMachines.map(m => m.name),
+                                    technician: sample.technician,
+                                    startTime: sample.startTime,
+                                    estimatedCompletion: sample.estimatedCompletion,
+                                    status: 'in-progress',
+                                    cycleTime: testConfig.cycleTime
+                                });
+                                
+                                if (sample.technician !== 'Auto-assigned') {
+                                    const tech = labData.technicians.find(t => t.name === sample.technician);
+                                    if (tech) {
+                                        tech.assignedTests.push(sample.id);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+        }
+        
+        // Progress Tab Functions
+        function updateProgressTab() {
+            updateTimeline();
+            updateActiveTestsTable();
+        }
+        
+        function updateTimeline() {
+            const timeline = document.getElementById('testingTimeline');
+            timeline.innerHTML = '';
+            
+            const allTests = [...labData.activeTests, ...labData.completedTests];
+            allTests.sort((a, b) => new Date(b.startTime) - new Date(a.startTime));
+            
+            allTests.slice(0, 20).forEach(test => {
+                const request = labData.testQueue.find(r => r.id === test.requestId) || 
+                              labData.completedTests.find(r => r.id === test.requestId);
+                
+                const machineDisplay = test.assignedMachineNames ? 
+                    test.assignedMachineNames.join(', ') : 
+                    test.machines.join(', ');
+                
+                const timelineItem = document.createElement('div');
+                timelineItem.className = `timeline-item ${test.status}`;
+                timelineItem.innerHTML = `
+                    <h4>${test.sampleId} - ${test.test}</h4>
+                    <p>Machines: ${machineDisplay} | Technician: ${test.technician}</p>
+                    <p>Started: ${formatDateTime(test.startTime)}</p>
+                    ${test.status === 'completed' ? 
+                        `<p>Completed: ${formatDateTime(test.completedAt)}</p>` :
+                        `<p>Est. Completion: ${formatDateTime(test.estimatedCompletion)}</p>`
+                    }
+                    <span class="status ${test.status}">${test.status.toUpperCase()}</span>
+                `;
+                
+                timeline.appendChild(timelineItem);
+            });
+        }
+        
+        function updateActiveTestsTable() {
+            const tbody = document.getElementById('activeTestsBody');
+            tbody.innerHTML = '';
+            
+            labData.activeTests.forEach(test => {
+                const request = labData.testQueue.find(r => r.id === test.requestId);
+                const sample = request?.samples.find(s => s.id === test.sampleId);
+                
+                if (request && sample) {
+                    const progress = calculateTestProgress(test);
+                    
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${request.productType.toUpperCase()}</td>
+                        <td>${request.productClass}</td>
+                        <td>SKU ${sample.sku}</td>
+                        <td>Sample ${sample.sampleNumber}</td>
+                        <td>${test.test}</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progress}%"></div>
+                            </div>
+                            ${progress.toFixed(0)}%
+                        </td>
+                        <td>${formatDateTime(test.estimatedCompletion)}</td>
+                        <td><span class="status in-progress">IN PROGRESS</span></td>
+                    `;
+                }
+            });
+        }
+        
+        function calculateTestProgress(test) {
+            const now = new Date();
+            const start = new Date(test.startTime);
+            const end = new Date(test.estimatedCompletion);
+            
+            const totalTime = end - start;
+            const elapsedTime = now - start;
+            
+            return Math.min(Math.max((elapsedTime / totalTime) * 100, 0), 100);
+        }
+        
+        // Testing Tab Functions
+        function updateTestingTab() {
+            const select = document.getElementById('testToUpdate');
+            select.innerHTML = '<option value="">Select a test to update</option>';
+            
+            labData.activeTests.forEach(test => {
+                const option = document.createElement('option');
+                option.value = test.sampleId + '|' + test.test;
+                option.textContent = `${test.sampleId} - ${test.test}`;
+                select.appendChild(option);
+            });
+            
+            updateFailedTestsTable();
+        }
+        
+        function updateTestResult() {
+            const testToUpdate = document.getElementById('testToUpdate').value;
+            const result = document.getElementById('testResult').value;
+            const remarks = document.getElementById('testRemarks').value;
+            
+            if (!testToUpdate || !result) {
+                showAlert('Please select a test and result', 'warning');
+                return;
+            }
+            
+            const [sampleId, testName] = testToUpdate.split('|');
+            
+            const activeTestIndex = labData.activeTests.findIndex(t => 
+                t.sampleId === sampleId && t.test === testName
+            );
+            
+            if (activeTestIndex === -1) {
+                showAlert('Test not found', 'error');
+                return;
+            }
+            
+            const activeTest = labData.activeTests[activeTestIndex];
+            const request = labData.testQueue.find(r => r.id === activeTest.requestId);
+            const sample = request?.samples.find(s => s.id === sampleId);
+            
+            if (!sample) return;
+            
+            sample.testResults[testName] = {
+                result: result,
+                remarks: remarks,
+                completedAt: new Date(),
+                technician: activeTest.technician
+            };
+            
+            activeTest.status = 'completed';
+            activeTest.completedAt = new Date();
+            activeTest.result = result;
+            
+            labData.completedTests.push(activeTest);
+            labData.activeTests.splice(activeTestIndex, 1);
+            
+            if (activeTest.assignedMachines) {
+                activeTest.assignedMachines.forEach(machineId => {
+                    const machine = labData.machines.find(m => m.id === machineId);
+                    if (machine) {
+                        removeMachineOccupancy(machine.id, activeTest.startTime, activeTest.cycleTime);
+                    }
+                });
+            } else {
+                activeTest.machines.forEach(machineType => {
+                    labData.machines.forEach(machine => {
+                        if (machine.type === machineType) {
+                            removeMachineOccupancy(machine.id, activeTest.startTime, activeTest.cycleTime);
+                        }
+                    });
+                });
+            }
+            
+            if (activeTest.technician !== 'Auto-assigned') {
+                const tech = labData.technicians.find(t => t.name === activeTest.technician);
+                if (tech) {
+                    tech.assignedTests = tech.assignedTests.filter(id => id !== sampleId);
+                }
+            }
+            
+            if (result === 'fail') {
+                labData.failedTests.push({
+                    ...activeTest,
+                    remarks: remarks
+                });
+                
+                const productId = getProductId(sampleId);
+                if (!labData.failedProducts.find(p => p.productId === productId)) {
+                    labData.failedProducts.push({
+                        productId: productId,
+                        productType: request.productType,
+                        productClass: request.productClass,
+                        failedAt: new Date()
+                    });
+                }
+            }
+            
+            if (sample.currentTest < sample.tests.length - 1) {
+                sample.currentTest++;
+                sample.status = 'pending';
+            } else {
+                sample.status = 'completed';
+                checkProductCompletion(request, getProductId(sampleId));
+            }
+            
+            processTestQueue();
+            
+            document.getElementById('testToUpdate').value = '';
+            document.getElementById('testResult').value = '';
+            document.getElementById('testRemarks').value = '';
+            
+            updateMetrics();
+            showAlert('Test result updated successfully!', 'success');
+        }
+        
+        function updateFailedTestsTable() {
+            const tbody = document.getElementById('failedTestsBody');
+            tbody.innerHTML = '';
+            
+            labData.failedTests.forEach(test => {
+                const request = labData.testQueue.find(r => r.id === test.requestId) || 
+                              labData.completedTests.find(r => r.id === test.requestId);
+                const sample = request?.samples.find(s => s.id === test.sampleId);
+                
+                if (request && sample) {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${request.productType.toUpperCase()}</td>
+                        <td>${test.productClass || request.productClass}</td>
+                        <td>SKU ${sample.sku}</td>
+                        <td>Sample ${sample.sampleNumber}</td>
+                        <td>${test.test}</td>
+                        <td>${formatDateTime(test.completedAt)}</td>
+                        <td>${test.remarks || 'No remarks'}</td>
+                    `;
+                }
+            });
+        }
+        
+        // Test Configuration Functions
+        function openMachineSelector() {
+            const modal = document.getElementById('machineSelectorModal');
+            const content = document.getElementById('machineSelectorContent');
+            
+            if (labData.machines.length === 0) {
+                content.innerHTML = '<p>No machines available. Please add machines in Lab Resources first.</p>';
+            } else {
+                content.innerHTML = `
+                    <div class="checkbox-group">
+                        ${labData.machines.map(machine => `
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="select-${machine.type}" value="${machine.type}"
+                                    ${labData.selectedMachinesForConfig.includes(machine.type) ? 'checked' : ''}>
+                                <label for="select-${machine.type}">${machine.name} (${machine.id})</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button onclick="confirmMachineSelection()" style="margin-top: 20px;">Confirm Selection</button>
+                `;
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        function confirmMachineSelection() {
+            labData.selectedMachinesForConfig = [];
+            const checkboxes = document.querySelectorAll('#machineSelectorContent input[type="checkbox"]:checked');
+            const uniqueTypes = new Set();
+            
+            checkboxes.forEach(cb => {
+                uniqueTypes.add(cb.value);
+            });
+            
+            labData.selectedMachinesForConfig = Array.from(uniqueTypes);
+            updateSelectedMachinesDisplay();
+            closeMachineSelector();
+        }
+        
+        function updateSelectedMachinesDisplay() {
+            const container = document.getElementById('selectedMachines');
+            container.innerHTML = labData.selectedMachinesForConfig.map(machineType => {
+                const machine = labData.machines.find(m => m.type === machineType);
+                return `
+                    <div class="machine-chip">
+                        ${machine ? machine.name : machineType.replace(/_/g, ' ').toUpperCase()}
+                        <button onclick="removeMachineFromSelection('${machineType}')">&times;</button>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function removeMachineFromSelection(machineType) {
+            labData.selectedMachinesForConfig = labData.selectedMachinesForConfig.filter(m => m !== machineType);
+            updateSelectedMachinesDisplay();
+        }
+        
+        function closeMachineSelector() {
+            document.getElementById('machineSelectorModal').style.display = 'none';
+        }
+        
+        function addTestConfig() {
+            const category = document.getElementById('configCategory').value;
+            const testName = document.getElementById('testName').value;
+            const hours = parseInt(document.getElementById('cycleHours').value) || 0;
+            const minutes = parseInt(document.getElementById('cycleMinutes').value) || 0;
+            const cycleTime = hours + (minutes / 60);
+            const machines = [...labData.selectedMachinesForConfig];
+            const power = parseFloat(document.getElementById('powerConsumption').value);
+            const technicians = parseInt(document.getElementById('techRequired').value);
+            
+            if (!category || !testName || cycleTime === 0 || machines.length === 0 || !power || !technicians) {
+                showAlert('Please fill all fields and select at least one machine', 'warning');
+                return;
+            }
+            
+            if (!labData.testConfigs[category]) {
+                labData.testConfigs[category] = [];
+            }
+            
+            labData.testConfigs[category].push({
+                name: testName,
+                cycleTime,
+                machines,
+                power,
+                technicians
+            });
+            
+            updateTestConfigTable();
+            showAlert('Test configuration added successfully!', 'success');
+            
+            document.getElementById('configCategory').value = '';
+            document.getElementById('testName').value = '';
+            document.getElementById('cycleHours').value = '';
+            document.getElementById('cycleMinutes').value = '';
+            document.getElementById('powerConsumption').value = '';
+            document.getElementById('techRequired').value = '1';
+            labData.selectedMachinesForConfig = [];
+            updateSelectedMachinesDisplay();
+        }
+        
+        function updateTestConfigTable() {
+            const tbody = document.getElementById('testConfigBody');
+            tbody.innerHTML = '';
+            
+            Object.entries(labData.testConfigs).forEach(([category, tests]) => {
+                tests.forEach((test, index) => {
+                    const hours = Math.floor(test.cycleTime);
+                    const minutes = Math.round((test.cycleTime - hours) * 60);
+                    
+                    const machineNames = test.machines.map(machineType => {
+                        const machine = labData.machines.find(m => m.type === machineType);
+                        return machine ? machine.name : machineType.replace(/_/g, ' ');
+                    }).join(', ');
+                    
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${category.toUpperCase()}</td>
+                        <td>${test.name}</td>
+                        <td>${hours}h ${minutes}m</td>
+                        <td>${machineNames}</td>
+                        <td>${test.power}</td>
+                        <td>${test.technicians}</td>
+                        <td>
+                            <button class="btn-danger" onclick="removeTestConfig('${category}', ${index})">
+                                Remove
+                            </button>
+                        </td>
+                    `;
+                });
+            });
+        }
+        
+        function removeTestConfig(category, index) {
+            labData.testConfigs[category].splice(index, 1);
+            updateTestConfigTable();
+            showAlert('Test configuration removed', 'info');
+        }
+        
+        // Lab Resources Functions
+        function addMachine() {
+            const name = document.getElementById('machineName').value.trim();
+            const id = document.getElementById('machineId').value;
+            
+            if (!name || !id) {
+                showAlert('Please fill all fields', 'warning');
+                return;
+            }
+            
+            if (labData.machines.find(m => m.id === id)) {
+                showAlert('Machine ID already exists', 'error');
+                return;
+            }
+            
+            const type = name.toLowerCase().replace(/\s+/g, '_');
+            
+            labData.machines.push({
+                type,
+                name,
+                id
+            });
+            
+            updateMachineTable();
+            updateMetrics();
+            showAlert('Machine added successfully!', 'success');
+            
+            document.getElementById('machineName').value = '';
+            document.getElementById('machineId').value = '';
+        }
+        
+        function updateMachineTable() {
+            const tbody = document.getElementById('machineInventoryBody');
+            tbody.innerHTML = '';
+            
+            labData.machines.forEach((machine, index) => {
+                let activeCount = 0;
+                labData.activeTests.forEach(test => {
+                    if (test.assignedMachines && test.assignedMachines.includes(machine.id)) {
+                        activeCount++;
+                    }
+                });
+                
+                let queueCount = 0;
+                const machinesOfType = labData.machines.filter(m => m.type === machine.type);
+                let totalPendingForType = 0;
+                
+                labData.testQueue.forEach(request => {
+                    request.samples.forEach(sample => {
+                        if (sample.status === 'pending' && sample.tests.length > 0) {
+                            const currentTestConfig = sample.testConfigs[sample.currentTest];
+                            if (currentTestConfig && currentTestConfig.machines.includes(machine.type)) {
+                                totalPendingForType++;
+                            }
+                        }
+                    });
+                });
+                
+                let totalActiveForType = 0;
+                machinesOfType.forEach(m => {
+                    labData.activeTests.forEach(test => {
+                        if (test.assignedMachines && test.assignedMachines.includes(m.id)) {
+                            totalActiveForType++;
+                        }
+                    });
+                });
+                
+                if (machinesOfType.length > 0) {
+                    const avgTestsPerMachine = Math.ceil((totalActiveForType + totalPendingForType) / machinesOfType.length);
+                    queueCount = Math.max(0, avgTestsPerMachine - 1);
+                }
+                
+                const status = activeCount === 0 ? 'available' : 
+                              activeCount >= 2 ? 'full' : 'busy';
+                
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${machine.name}</td>
+                    <td>${machine.id}</td>
+                    <td>
+                        <span class="status ${status === 'available' ? 'completed' : status === 'full' ? 'failed' : 'in-progress'}">
+                            ${status.toUpperCase()}
+                        </span>
+                    </td>
+                    <td>${queueCount}</td>
+                    <td>
+                        <button class="btn-danger" onclick="removeMachine(${index})">
+                            Remove
+                        </button>
+                    </td>
+                `;
+            });
+        }
+        
+        function removeMachine(index) {
+            const machine = labData.machines[index];
+            
+            let activeCount = 0;
+            labData.activeTests.forEach(test => {
+                if (test.assignedMachines && test.assignedMachines.includes(machine.id)) {
+                    activeCount++;
+                }
+            });
+            
+            if (activeCount > 0) {
+                showAlert('Cannot remove machine with active tests', 'error');
+                return;
+            }
+            
+            labData.machines.splice(index, 1);
+            updateMachineTable();
+            updateMetrics();
+            showAlert('Machine removed', 'info');
+        }
+        
+        function addTechnician() {
+            const name = document.getElementById('technicianName').value;
+            const id = document.getElementById('technicianId').value;
+            
+            if (!name || !id) {
+                showAlert('Please fill all fields', 'warning');
+                return;
+            }
+            
+            if (labData.technicians.find(t => t.id === id)) {
+                showAlert('Employee ID already exists', 'error');
+                return;
+            }
+            
+            labData.technicians.push({
+                name,
+                id,
+                assignedTests: []
+            });
+            
+            updateTechnicianTable();
+            showAlert('Technician added successfully!', 'success');
+            
+            document.getElementById('technicianName').value = '';
+            document.getElementById('technicianId').value = '';
+        }
+        
+        function updateTechnicianTable() {
+            const tbody = document.getElementById('technicianTeamBody');
+            tbody.innerHTML = '';
+            
+            labData.technicians.forEach((tech, index) => {
+                const isBusy = tech.assignedTests.length > 0;
+                
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${tech.name}</td>
+                    <td>${tech.id}</td>
+                    <td>
+                        <span class="status ${isBusy ? 'in-progress' : 'completed'}">
+                            ${isBusy ? 'BUSY' : 'AVAILABLE'}
+                        </span>
+                    </td>
+                    <td>${tech.assignedTests.length}</td>
+                    <td>
+                        <button class="btn-danger" onclick="removeTechnician(${index})">
+                            Remove
+                        </button>
+                    </td>
+                `;
+            });
+        }
+        
+        function removeTechnician(index) {
+            const tech = labData.technicians[index];
+            
+            if (tech.assignedTests.length > 0) {
+                showAlert('Cannot remove technician with assigned tests', 'error');
+                return;
+            }
+            
+            labData.technicians.splice(index, 1);
+            updateTechnicianTable();
+            showAlert('Technician removed', 'info');
+        }
+        
+        // Modal Functions
+        function showMachineDetails() {
+            const modal = document.getElementById('machineModal');
+            const content = document.getElementById('machineDetailsContent');
+            
+            const now = new Date();
+            const today = getDateKey(now);
+            const hoursRemainingToday = getHoursRemainingInDay(now);
+            
+            let html = '<div class="grid">';
+            
+            labData.machines.forEach(machine => {
+                let todayBusyHours = 0;
+                
+                labData.activeTests.forEach(test => {
+                    if (test.assignedMachines && test.assignedMachines.includes(machine.id)) {
+                        const remainingTestHours = getRemainingTestHours(test);
+                        const hoursInToday = Math.min(remainingTestHours, hoursRemainingToday);
+                        todayBusyHours += hoursInToday;
+                    }
+                });
+                
+                let utilization = 0;
+                let displayHours = todayBusyHours;
+                let displayDenominator = hoursRemainingToday;
+                
+                if (hoursRemainingToday > 0) {
+                    utilization = Math.min((todayBusyHours / hoursRemainingToday) * 100, 100);
+                }
+                
+                html += `
+                    <div class="metric-card">
+                        <div class="metric-label">${machine.name}</div>
+                        <div class="metric-value">${utilization.toFixed(0)}%</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${utilization}%"></div>
+                        </div>
+                        <div class="metric-sublabel">${displayHours.toFixed(1)}/${displayDenominator.toFixed(1)} hours</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            content.innerHTML = html;
+            modal.style.display = 'flex';
+        }
+        
+        function closeMachineModal() {
+            document.getElementById('machineModal').style.display = 'none';
+        }
+        
+        function showActiveTests() {
+            const modal = document.getElementById('activeTestsModal');
+            const content = document.getElementById('activeTestsContent');
+            
+            if (labData.activeTests.length === 0) {
+                content.innerHTML = '<p>No active tests at the moment.</p>';
+            } else {
+                let html = '<table style="width: 100%;"><thead><tr>';
+                html += '<th>Sample ID</th><th>Test</th><th>Machines</th>';
+                html += '<th>Technician</th><th>Progress</th><th>Est. Completion</th>';
+                html += '</tr></thead><tbody>';
+                
+                labData.activeTests.forEach(test => {
+                    const progress = calculateTestProgress(test);
+                    const machineNames = test.assignedMachineNames ? 
+                        test.assignedMachineNames.join(', ') : 
+                        test.machines.map(m => {
+                            const machine = labData.machines.find(mac => mac.type === m);
+                            return machine ? machine.name : m;
+                        }).join(', ');
+                    
+                    html += `
+                        <tr>
+                            <td>${test.sampleId}</td>
+                            <td>${test.test}</td>
+                            <td>${machineNames}</td>
+                            <td>${test.technician}</td>
+                            <td>${progress.toFixed(0)}%</td>
+                            <td>${formatDateTime(test.estimatedCompletion)}</td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</tbody></table>';
+                content.innerHTML = html;
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        function closeActiveTestsModal() {
+            document.getElementById('activeTestsModal').style.display = 'none';
+        }
+        
+        function showProductStats() {
+            const modal = document.getElementById('productStatsModal');
+            const content = document.getElementById('productStatsContent');
+            
+            const stats = {
+                NP: { total: 0, active: 0, completed: 0 },
+                RP: { total: 0, active: 0, completed: 0 },
+                ECN: { total: 0, active: 0, completed: 0 }
+            };
+            
+            [...labData.testQueue, ...labData.completedTests.map(t => ({ productClass: t.productClass }))].forEach(item => {
+                if (item.productClass && stats[item.productClass]) {
+                    stats[item.productClass].total++;
+                }
+            });
+            
+            labData.activeTests.forEach(test => {
+                if (test.productClass && stats[test.productClass]) {
+                    stats[test.productClass].active++;
+                }
+            });
+            
+            let html = '<div class="grid">';
+            Object.entries(stats).forEach(([type, data]) => {
+                html += `
+                    <div class="metric-card">
+                        <div class="metric-label">${type}</div>
+                        <div class="metric-value">${data.total}</div>
+                        <div class="category-stats">
+                            <div class="category-stat">
+                                <div class="category-stat-label">Active</div>
+                                <div class="category-stat-value">${data.active}</div>
+                            </div>
+                            <div class="category-stat">
+                                <div class="category-stat-label">Completed</div>
+                                <div class="category-stat-value">${data.total - data.active}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            content.innerHTML = html;
+            modal.style.display = 'flex';
+        }
+        
+        function showCompletedStats() {
+            const modal = document.getElementById('productStatsModal');
+            const content = document.getElementById('productStatsContent');
+            
+            const passedStats = { NP: 0, RP: 0, ECN: 0 };
+            
+            labData.completedProducts.forEach(product => {
+                if (product.productClass && passedStats[product.productClass] !== undefined) {
+                    passedStats[product.productClass]++;
+                }
+            });
+            
+            let html = '<h4>Products Passed All Tests</h4><div class="grid">';
+            Object.entries(passedStats).forEach(([type, count]) => {
+                html += `
+                    <div class="metric-card">
+                        <div class="metric-label">${type}</div>
+                        <div class="metric-value" style="color: #81c784;">${count}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            content.innerHTML = html;
+            modal.style.display = 'flex';
+        }
+        
+        function showFailedStats() {
+            const modal = document.getElementById('productStatsModal');
+            const content = document.getElementById('productStatsContent');
+            
+            const failStats = { NP: 0, RP: 0, ECN: 0 };
+            
+            labData.failedProducts.forEach(product => {
+                if (product.productClass && failStats[product.productClass] !== undefined) {
+                    failStats[product.productClass]++;
+                }
+            });
+            
+            let html = '<h4>Products with Non-Conformity</h4><div class="grid">';
+            Object.entries(failStats).forEach(([type, count]) => {
+                html += `
+                    <div class="metric-card">
+                        <div class="metric-label">${type}</div>
+                        <div class="metric-value" style="color: #ff5252;">${count}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            content.innerHTML = html;
+            modal.style.display = 'flex';
+        }
+        
+        function closeProductStatsModal() {
+            document.getElementById('productStatsModal').style.display = 'none';
+        }
+        
+        // Utility Functions
+        function updateMetrics() {
+            const machineUtilization = calculateMachineUtilization();
+            
+            const totalTechnicians = labData.technicians.length;
+            const busyTechnicians = labData.technicians.filter(t => t.assignedTests.length > 0).length;
+            const manUtilization = totalTechnicians > 0 ? (busyTechnicians / totalTechnicians * 100) : 0;
+            
+            const totalLabLeadTime = calculateTotalLabLeadTime();
+            
+            const totalReceived = labData.testQueue.reduce((sum, req) => 
+                sum + (req.numSKUs * req.numSamples), 0
+            );
+            
+            const completedPass = labData.completedProducts.length;
+            const failedCount = labData.failedProducts.length;
+            
+            let capacityStatus = 'Normal';
+            let capacityMessage = 'Operating within limits';
+            let overloadedMachines = [];
+            
+            labData.machines.forEach(machine => {
+                let activeCount = 0;
+                labData.activeTests.forEach(test => {
+                    if (test.assignedMachines && test.assignedMachines.includes(machine.id)) {
+                        activeCount++;
+                    }
+                });
+                
+                if (activeCount > 2) {
+                    overloadedMachines.push(`${machine.name} (${machine.id})`);
+                }
+            });
+            
+            if (overloadedMachines.length > 0) {
+                capacityStatus = 'OVERLOAD';
+                capacityMessage = `Machines overloaded: ${overloadedMachines.join(', ')}`;
+            } else if (machineUtilization > 70 || manUtilization > 80) {
+                capacityStatus = 'High Load';
+                capacityMessage = 'Approaching capacity limits';
+            }
+            
+            document.getElementById('machineUtilization').textContent = machineUtilization.toFixed(0) + '%';
+            document.getElementById('utilizationBar').style.width = machineUtilization + '%';
+            document.getElementById('manUtilization').textContent = manUtilization.toFixed(0) + '%';
+            document.getElementById('manUtilizationBar').style.width = manUtilization + '%';
+            document.getElementById('manUtilizationDetail').textContent = `${busyTechnicians}/${totalTechnicians} technicians busy`;
+            document.getElementById('activeTests').textContent = labData.activeTests.length;
+            document.getElementById('currentLeadTime').textContent = totalLabLeadTime.toFixed(1) + 'h';
+            document.getElementById('totalReceived').textContent = totalReceived;
+            document.getElementById('completedPass').textContent = completedPass;
+            document.getElementById('failedTests').textContent = failedCount;
+            
+            const capacityElement = document.getElementById('labCapacity');
+            const messageElement = document.getElementById('capacityMessage');
+            
+            capacityElement.textContent = capacityStatus;
+            capacityElement.style.color = 
+                capacityStatus === 'OVERLOAD' ? '#ff5252' : 
+                capacityStatus === 'High Load' ? '#ffeb3b' : '#81c784';
+            messageElement.textContent = capacityMessage;
+            
+            updateMachineTable();
+        }
+        
+        function updateAllTables() {
+            updateTestConfigTable();
+            updateMachineTable();
+            updateTechnicianTable();
+        }
+        
+        function formatDateTime(date) {
+            return new Intl.DateTimeFormat('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            }).format(date);
+        }
+        
+        function showAlert(message, type) {
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+            
+            const alert = document.createElement('div');
+            alert.className = `alert ${type}`;
+            alert.innerHTML = `
+                <span style="font-size: 1.5rem;">
+                    ${type === 'error' ? '❌' : type === 'warning' ? '⚠️' : type === 'success' ? '✅' : 'ℹ️'}
+                </span>
+                <span>${message}</span>
+            `;
+            
+            document.querySelector('.header').after(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+        
+        // Export to Excel function
+        function exportToExcel() {
+            const workbook = {
+                'Active Tests': [],
+                'Completed Tests': [],
+                'Failed Tests': [],
+                'Machines': [],
+                'Technicians': [],
+                'Test Configurations': []
+            };
+            
+            workbook['Active Tests'].push(['Sample ID', 'Product Class', 'Test', 'Machines', 'Technician', 'Start Time', 'Est. Completion']);
+            labData.activeTests.forEach(test => {
+                workbook['Active Tests'].push([
+                    test.sampleId,
+                    test.productClass || 'N/A',
+                    test.test,
+                    test.machines.join(', '),
+                    test.technician,
+                    formatDateTime(test.startTime),
+                    formatDateTime(test.estimatedCompletion)
+                ]);
+            });
+            
+            let csvContent = '';
+            Object.entries(workbook).forEach(([sheetName, data]) => {
+                csvContent += `\n${sheetName}\n`;
+                data.forEach(row => {
+                    csvContent += row.join(',') + '\n';
+                });
+            });
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `lab_report_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showAlert('Data exported successfully!', 'success');
+        }
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            init();
+            
+            setInterval(() => {
+                updateMetrics();
+                
+                if (document.getElementById('progress').classList.contains('active')) {
+                    updateProgressTab();
+                }
+                
+                if (document.getElementById('resources').classList.contains('active')) {
+                    updateMachineTable();
+                }
+            }, 30000);
+        });
+        
+        // Export functions
+        window.switchTab = switchTab;
+        window.updatePreview = updatePreview;
+        window.submitProductRequest = submitProductRequest;
+        window.confirmTestConfiguration = confirmTestConfiguration;
+        window.updateTestResult = updateTestResult;
+        window.addTestConfig = addTestConfig;
+        window.removeTestConfig = removeTestConfig;
+        window.addMachine = addMachine;
+        window.removeMachine = removeMachine;
+        window.addTechnician = addTechnician;
+        window.removeTechnician = removeTechnician;
+        window.showMachineDetails = showMachineDetails;
+        window.closeMachineModal = closeMachineModal;
+        window.showActiveTests = showActiveTests;
+        window.closeActiveTestsModal = closeActiveTestsModal;
+        window.openMachineSelector = openMachineSelector;
+        window.closeMachineSelector = closeMachineSelector;
+        window.confirmMachineSelection = confirmMachineSelection;
+        window.removeMachineFromSelection = removeMachineFromSelection;
+        window.showProductStats = showProductStats;
+        window.showCompletedStats = showCompletedStats;
+        window.showFailedStats = showFailedStats;
+        window.closeProductStatsModal = closeProductStatsModal;
+        window.exportToExcel = exportToExcel;
+        window.showAlert = showAlert;
+        window.formatDateTime = formatDateTime;
+        window.addProductCategory = addProductCategory;
+        window.removeProductCategory = removeProductCategory;
+        window.updateTestSequence = updateTestSequence;
+        window.validateSequence = validateSequence;
+    </script>
+    <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyBqYgmpDWzxHqmQ3yd6JcufOmTv3-sV1L4",
+    authDomain: "dashboard-abf33.firebaseapp.com",
+    projectId: "dashboard-abf33",
+    storageBucket: "dashboard-abf33.firebasestorage.app",
+    messagingSenderId: "405841943259",
+    appId: "1:405841943259:web:029587d23ed131841c8afe"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+</script>
+</body>
+</html>
